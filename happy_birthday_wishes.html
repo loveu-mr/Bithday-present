@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday — To Someone Very Special</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes for romantic headings & Quicksand for soft, legible body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           CUSTOM ROMANTIC THEME & TYPOGRAPHY
+           ========================================================= */
+        :root {
+            --blush-light: #fff5f7;
+            --blush-mid: #ffe3ec;
+            --rose-gold: #e08a9b;
+            --rose-deep: #b83b5e;
+            --crimson: #8f1d3e;
+            --gold-accent: #d4af37;
+            --cream: #fffaf5;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe3ec 35%, #fbd6e3 70%, #fff0f3 100%);
+            color: #4a1c2d;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Animated soft background glow */
+        .bg-ambient {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255, 192, 203, 0.45), transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.18), transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.55), transparent 60%);
+        }
+
+        /* =========================================================
+           PAGE TRANSITIONS
+           ========================================================= */
+        .page {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            min-height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem 3rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(28px) scale(0.97);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.9s;
+            z-index: 10;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            z-index: 20;
+        }
+
+        /* =========================================================
+           GLASS CARD STYLING
+           ========================================================= */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 20px 50px rgba(184, 59, 94, 0.14),
+                0 4px 15px rgba(212, 175, 55, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border-radius: 28px;
+        }
+
+        /* =========================================================
+           SHIMMER & GLOW TEXT EFFECTS
+           ========================================================= */
+        .shimmer-title {
+            background: linear-gradient(90deg, #b83b5e 0%, #e06d8d 25%, #d4af37 50%, #e06d8d 75%, #b83b5e 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 4.5s linear infinite;
+            filter: drop-shadow(0 4px 14px rgba(184, 59, 94, 0.22));
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .special-glow {
+            color: #b83b5e;
+            text-shadow:
+                0 0 10px rgba(255, 105, 135, 0.85),
+                0 0 22px rgba(255, 182, 193, 0.95),
+                0 0 38px rgba(212, 175, 55, 0.6);
+            animation: radiantPulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes radiantPulse {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow:
+                    0 0 10px rgba(255, 105, 135, 0.75),
+                    0 0 22px rgba(255, 182, 193, 0.85),
+                    0 0 32px rgba(212, 175, 55, 0.45);
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow:
+                    0 0 16px rgba(255, 77, 109, 0.95),
+                    0 0 34px rgba(255, 143, 163, 1),
+                    0 0 54px rgba(212, 175, 55, 0.85);
+            }
+        }
+
+        /* =========================================================
+           TAP HERE HEART BUTTON
+           ========================================================= */
+        .tap-heart-btn {
+            position: relative;
+            background: linear-gradient(145deg, #ff6b8b, #b83b5e);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow:
+                0 12px 28px rgba(184, 59, 94, 0.35),
+                0 0 0 0 rgba(255, 107, 139, 0.55);
+            animation: heartBeatBtn 2.4s ease-in-out infinite;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tap-heart-btn:hover {
+            transform: scale(1.07);
+            box-shadow: 0 16px 36px rgba(184, 59, 94, 0.45);
+        }
+
+        .tap-heart-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes heartBeatBtn {
+            0%, 100% {
+                box-shadow: 0 12px 28px rgba(184, 59, 94, 0.35), 0 0 0 0 rgba(255, 107, 139, 0.5);
+            }
+            50% {
+                box-shadow: 0 16px 34px rgba(184, 59, 94, 0.45), 0 0 0 16px rgba(255, 107, 139, 0);
+            }
+        }
+
+        /* Reveal container for "You are someone very special" */
+        .reveal-box {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(14px) scale(0.95);
+            transition: max-height 0.8s ease, opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), margin 0.6s ease;
+        }
+
+        .reveal-box.revealed {
+            max-height: 200px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* =========================================================
+           FLOATING BALLOONS (PAGE 1)
+           ========================================================= */
+        #balloons-layer, #hearts-layer, #sparkles-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -140px;
+            width: 52px;
+            height: 64px;
+            border-radius: 50% 50% 48% 48% / 45% 45% 55% 55%;
+            opacity: 0.82;
+            animation: floatBalloon linear infinite;
+            filter: drop-shadow(0 8px 14px rgba(184, 59, 94, 0.14));
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            width: 12px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            transform: rotate(-22deg);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -36px;
+            left: 50%;
+            width: 1.5px;
+            height: 36px;
+            background: rgba(184, 59, 94, 0.28);
+            transform: translateX(-50%);
+        }
+
+        @keyframes floatBalloon {
+            0% {
+                transform: translateY(0) translateX(0) rotate(-3deg);
+                opacity: 0;
+            }
+            8% {
+                opacity: 0.85;
+            }
+            50% {
+                transform: translateY(-55vh) translateX(22px) rotate(4deg);
+            }
+            92% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-125vh) translateX(-18px) rotate(-4deg);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================================
+           RISING HEARTS (ALL PAGES)
+           ========================================================= */
+        .floating-heart {
+            position: absolute;
+            bottom: -40px;
+            animation: riseHeart linear infinite;
+            opacity: 0;
+            user-select: none;
+        }
+
+        @keyframes riseHeart {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.7) rotate(0deg);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.78;
+            }
+            50% {
+                transform: translateY(-52vh) translateX(18px) scale(1.05) rotate(12deg);
+            }
+            88% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-115vh) translateX(-16px) scale(0.85) rotate(-14deg);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================================
+           PHOTO FRAME WITH GLOWING BORDER
+           ========================================================= */
+        .photo-frame {
+            position: relative;
+            padding: 8px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, #fff 0%, #ffd1dc 40%, #d4af37 70%, #fff 100%);
+            box-shadow:
+                0 16px 40px rgba(184, 59, 94, 0.25),
+                0 0 28px rgba(255, 182, 193, 0.65);
+            transition: transform 0.5s ease;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.02);
+        }
+
+        .photo-frame-inner {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #fff5f7;
+            aspect-ratio: 4 / 5;
+        }
+
+        .photo-frame-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: opacity 0.55s ease, transform 0.6s ease;
+        }
+
+        /* =========================================================
+           BLOWING KISSES ANIMATION (PAGE 2)
+           ========================================================= */
+        .kiss-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .kiss-sender {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: gentleSway 3s ease-in-out infinite;
+        }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+
+        .kiss-stream {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+            overflow: visible;
+        }
+
+        .flying-kiss {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            opacity: 0;
+            animation: blowKissAcross 3.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+            filter: drop-shadow(0 4px 8px rgba(184, 59, 94, 0.25));
+        }
+
+        @keyframes blowKissAcross {
+            0% {
+                transform: translate(0px, 0px) scale(0.4) rotate(-15deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+                transform: translate(22px, -18px) scale(0.95) rotate(-5deg);
+            }
+            55% {
+                opacity: 0.95;
+                transform: translate(110px, -38px) scale(1.18) rotate(12deg);
+            }
+            85% {
+                opacity: 0.7;
+                transform: translate(195px, -12px) scale(1.3) rotate(-6deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(230px, 6px) scale(0.8) rotate(10deg);
+            }
+        }
+
+        /* Mobile vertical kiss trajectory */
+        @media (max-width: 767px) {
+            @keyframes blowKissAcross {
+                0% {
+                    transform: translate(-10px, 40px) scale(0.4) rotate(-15deg);
+                    opacity: 0;
+                }
+                20% {
+                    opacity: 1;
+                    transform: translate(10px, 10px) scale(1.0) rotate(0deg);
+                }
+                65% {
+                    opacity: 0.9;
+                    transform: translate(-14px, -45px) scale(1.2) rotate(12deg);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(6px, -95px) scale(0.75) rotate(-10deg);
+                }
+            }
+        }
+
+        /* =========================================================
+           PAGE 3: SPARKLES & HEART RINGS
+           ========================================================= */
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #fff 0%, #ffd700 50%, transparent 75%);
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { transform: scale(0.2); opacity: 0; }
+            50% { transform: scale(1.4); opacity: 0.95; }
+        }
+
+        .heart-ring {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 180px;
+            height: 180px;
+            margin-left: -90px;
+            margin-top: -90px;
+            border: 2px solid rgba(224, 138, 155, 0.45);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        body.on-page-3 .heart-ring {
+            animation: pulseRing 5s ease-out infinite;
+        }
+
+        body.on-page-3 .heart-ring:nth-child(2) {
+            animation-delay: 1.6s;
+        }
+
+        body.on-page-3 .heart-ring:nth-child(3) {
+            animation-delay: 3.2s;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.55;
+            }
+            100% {
+                transform: scale(4.8);
+                opacity: 0;
+            }
+        }
+
+        /* Gallery indicator dots */
+        .gallery-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: rgba(184, 59, 94, 0.28);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-dot.active {
+            width: 26px;
+            background: #b83b5e;
+            box-shadow: 0 2px 8px rgba(184, 59, 94, 0.4);
+        }
+
+        /* Discreet Music Toggle */
+        .music-toggle {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(184, 59, 94, 0.25);
+            box-shadow: 0 6px 20px rgba(184, 59, 94, 0.16);
+            color: #b83b5e;
+            border-radius: 9999px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .music-toggle:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Primary CTA Button */
+        .cta-btn {
+            background: linear-gradient(135deg, #d84b72 0%, #b83b5e 50%, #9b2244 100%);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 10px 26px rgba(184, 59, 94, 0.32);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 14px 32px rgba(184, 59, 94, 0.42);
+        }
+
+        .cta-btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Romantic Backdrop -->
+    <div class="bg-ambient"></div>
+
+    <!-- Heart Pulse Rings (Visible on Page 3) -->
+    <div class="heart-ring"></div>
+    <div class="heart-ring"></div>
+    <div class="heart-ring"></div>
+
+    <!-- Dynamic Animation Layers -->
+    <div id="balloons-layer"></div>
+    <div id="hearts-layer"></div>
+    <div id="sparkles-layer"></div>
+
+    <!-- Discreet Audio Play/Mute Toggle (Top Right) -->
+    <button id="music-toggle" class="music-toggle" aria-label="Toggle birthday melody">
+        <span id="music-icon">🔇</span>
+        <span id="music-label" class="hidden sm:inline">Play Music</span>
+    </button>
+
+    <!-- =========================================================
+         PAGE 1: WELCOME & GLOWING REVEAL
+         ========================================================= -->
+    <section id="page-1" class="page active">
+        <div class="glass-card max-w-xl w-full p-7 sm:p-10 text-center relative z-10">
+            <!-- Decorative top sparkle -->
+            <div class="text-2xl sm:text-3xl mb-1 opacity-90">✨💖✨</div>
+
+            <h1 class="font-script shimmer-title text-6xl sm:text-7xl md:text-8xl leading-tight mb-4">
+                Happy Birthday
+            </h1>
+
+            <p class="text-rose-950/85 text-base sm:text-lg leading-relaxed font-medium max-w-md mx-auto mb-6">
+                Today is all about celebrating the wonderful light you bring into this world.
+                May your day be wrapped in warmth, laughter, and every little joy your heart wishes for.
+            </p>
+
+            <!-- Revealed glowing message -->
+            <div id="special-reveal" class="reveal-box">
+                <p class="font-script special-glow text-4xl sm:text-5xl leading-snug py-1">
+                    You are someone very special
+                </p>
+                <p class="text-xs sm:text-sm uppercase tracking-widest text-rose-700/80 font-semibold mt-1">
+                    Tap once more to open your surprise ✨
+                </p>
+            </div>
+
+            <!-- Interactive Tap Here Button -->
+            <div class="mt-5 flex flex-col items-center justify-center gap-3">
+                <button id="tap-here-btn" class="tap-heart-btn rounded-full px-8 py-4 flex items-center gap-3 font-semibold text-lg tracking-wide">
+                    <!-- Inline Heart SVG -->
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span id="tap-here-text">Tap Here</span>
+                </button>
+                <p id="tap-hint" class="text-xs text-rose-800/65 font-medium">
+                    A special birthday surprise awaits you
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: PHOTO, BLOWING KISSES & BIRTHDAY MELODY
+         ========================================================= -->
+    <section id="page-2" class="page">
+        <div class="glass-card max-w-4xl w-full p-6 sm:p-9 relative z-10">
+            <div class="text-center mb-5 sm:mb-7">
+                <h2 class="font-script shimmer-title text-5xl sm:text-6xl">
+                    Always Keep Smiling
+                </h2>
+            </div>
+
+            <!-- Responsive Layout: Blowing Kisses + Framed Photo + Message -->
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8">
+
+                <!-- Kissing Animation Side -->
+                <div class="kiss-stage w-full md:w-1/4 order-2 md:order-1 py-2 md:py-0">
+                    <div class="kiss-sender">
+                        <div class="text-5xl sm:text-6xl select-none" aria-hidden="true">😘</div>
+                        <span class="text-xs font-semibold text-rose-700/80 bg-white/70 px-3 py-1 rounded-full mt-2 shadow-sm whitespace-nowrap">
+                            Sending kisses
+                        </span>
+                    </div>
+                    <!-- Floating kisses drifting toward the photo -->
+                    <div id="kiss-stream" class="kiss-stream"></div>
+                </div>
+
+                <!-- Framed Portrait Photo -->
+                <div class="w-full max-w-[260px] sm:max-w-[290px] order-1 md:order-2 flex-shrink-0">
+                    <div class="photo-frame">
+                        <div class="photo-frame-inner">
+                            <!--
+                                EASY PHOTO SWAP:
+                                Replace src="snapgram.io_y5shhq2socgz.jpg" with your own image filename if needed.
+                            -->
+                            <img
+                                id="photo-page-2"
+                                src="snapgram.io_y5shhq2socgz.jpg"
+                                alt="Birthday portrait"
+                                onerror="handleImageFallback(this, 'Her Beautiful Photo')"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Heartfelt Message -->
+                <div class="w-full md:flex-1 text-center md:text-left order-3 space-y-4">
+                    <p class="text-rose-950/90 text-base sm:text-lg leading-relaxed font-medium">
+                        Seeing your smile in this photo brings so much happiness. On your birthday, my biggest wish is that you
+                        <span class="text-rose-700 font-semibold">always remain as happy, radiant, and cheerful</span>
+                        as you appear right here.
+                    </p>
+                    <p class="text-rose-900/80 text-sm sm:text-base leading-relaxed">
+                        May life always give you endless reasons to laugh, peaceful days filled with warmth, and dreams that unfold even more beautifully than you ever imagined.
+                    </p>
+                    <div class="pt-1 flex items-center justify-center md:justify-start gap-2 text-rose-600/85 text-sm font-semibold">
+                        <span>🎶</span>
+                        <span>Playing a little birthday melody for you</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proceed Button -->
+            <div class="mt-7 sm:mt-8 text-center">
+                <button id="to-page-3-btn" class="cta-btn rounded-full px-9 py-3.5 font-semibold text-base sm:text-lg inline-flex items-center gap-2">
+                    <span>Click Here</span>
+                    <span>💌</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: TOUCHING FINALE
+         ========================================================= -->
+    <section id="page-3" class="page">
+        <div class="glass-card max-w-2xl w-full p-6 sm:p-10 text-center relative z-10">
+            <h2 class="font-script shimmer-title text-5xl sm:text-6xl mb-4">
+                Forever Extraordinary
+            </h2>
+
+            <!-- Framed Photo with Subtle Toggle Between Both Photos -->
+            <div class="max-w-[240px] sm:max-w-[270px] mx-auto mb-3">
+                <div class="photo-frame">
+                    <div class="photo-frame-inner">
+                        <!--
+                            Defaults to snapgram.io_na8xl3sodixk.jpg
+                            Toggle dots below let you smoothly switch to snapgram.io_y5shhq2socgz.jpg
+                        -->
+                        <img
+                            id="photo-page-3"
+                            src="snapgram.io_na8xl3sodixk.jpg"
+                            alt="Special birthday memory"
+                            onerror="handleImageFallback(this, 'Special Memory')"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtle Gallery Dots -->
+            <div class="flex items-center justify-center gap-2.5 mb-5" role="group" aria-label="Switch birthday photo">
+                <button class="gallery-dot active" data-photo="snapgram.io_na8xl3sodixk.jpg" aria-label="Show photo 1"></button>
+                <button class="gallery-dot" data-photo="snapgram.io_y5shhq2socgz.jpg" aria-label="Show photo 2"></button>
+            </div>
+
+            <!-- Deeply Touching Message -->
+            <div class="space-y-3.5 max-w-lg mx-auto">
+                <p class="text-rose-950/90 text-base sm:text-lg leading-relaxed font-medium">
+                    There are people who simply walk through life, and then there are rare, extraordinary souls like you who make the whole world feel softer, brighter, and infinitely more meaningful.
+                </p>
+                <p class="text-rose-900/80 text-sm sm:text-base leading-relaxed">
+                    Thank you for being so genuinely kind, effortlessly graceful, and wonderfully <em>you</em>. May this new chapter surround you with all the love, magic, and joy you so freely give to everyone around you.
+                </p>
+                <p class="font-script special-glow text-3xl sm:text-4xl pt-2">
+                    Happy Birthday, always! 💖
+                </p>
+            </div>
+
+            <!-- Subtle Replay Button -->
+            <div class="mt-7">
+                <button id="replay-btn" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-rose-700 bg-white/75 border border-rose-200 hover:bg-white transition shadow-sm cursor-pointer">
+                    <span>↺</span>
+                    <span>Replay Surprise</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         JAVASCRIPT: TRANSITIONS, ANIMATIONS & WEB AUDIO MELODY
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           1. IMAGE FALLBACK HANDLER (If local file isn't found)
+           --------------------------------------------------------- */
+        function handleImageFallback(img, labelText) {
+            // Prevent infinite error loop
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = 'true';
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+                    <defs>
+                        <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffe3ec"/>
+                            <stop offset="100%" stop-color="#f8b6c8"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="500" fill="url(#g)"/>
+                    <text x="200" y="210" font-size="68" text-anchor="middle" fill="#b83b5e">💖</text>
+                    <text x="200" y="275" font-family="sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#8f1d3e">${labelText}</text>
+                    <text x="200" y="308" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#b83b5e">Place image in same folder</text>
+                </svg>
+            `;
+            img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        /* ---------------------------------------------------------
+           2. WEB AUDIO API — MUSIC-BOX "HAPPY BIRTHDAY" MELODY
+           --------------------------------------------------------- */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyTimer = null;
+
+        // Notes & frequencies (Hz) for "Happy Birthday" in C major (music box octave)
+        const N = {
+            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46,
+            G5: 783.99, A5: 880.00, Bb5: 932.33, C6: 1046.50
+        };
+
+        // [frequency, durationInSeconds]
+        const birthdayMelody = [
+            [N.C5, 0.30], [N.C5, 0.16], [N.D5, 0.48], [N.C5, 0.48], [N.F5, 0.48], [N.E5, 0.90],
+            [N.C5, 0.30], [N.C5, 0.16], [N.D5, 0.48], [N.C5, 0.48], [N.G5, 0.48], [N.F5, 0.90],
+            [N.C5, 0.30], [N.C5, 0.16], [N.C6, 0.48], [N.A5, 0.48], [N.F5, 0.48], [N.E5, 0.48], [N.D5, 0.85],
+            [N.Bb5, 0.30], [N.Bb5, 0.16], [N.A5, 0.48], [N.F5, 0.48], [N.G5, 0.48], [N.F5, 1.15]
+        ];
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playMusicBoxNote(freq, startTime, duration) {
+            const osc = audioCtx.createOscillator();
+            const overtone = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const overtoneGain = audioCtx.createGain();
+
+            // Pure sine + soft harmonic gives a delicate music-box chime
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(freq * 2, startTime);
+
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.18, startTime + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 1.4);
+
+            overtoneGain.gain.setValueAtTime(0.0001, startTime);
+            overtoneGain.gain.exponentialRampToValueAtTime(0.04, startTime + 0.015);
+            overtoneGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.8);
+
+            osc.connect(gain);
+            overtone.connect(overtoneGain);
+            gain.connect(audioCtx.destination);
+            overtoneGain.connect(audioCtx.destination);
+
+            osc.start(startTime);
+            overtone.start(startTime);
+            osc.stop(startTime + duration * 1.5);
+            overtone.stop(startTime + duration * 1.0);
+        }
+
+        function scheduleMelodyLoop() {
+            if (!isMusicPlaying) return;
+            initAudio();
+
+            let offset = 0.08;
+            const now = audioCtx.currentTime;
+            for (const [freq, dur] of birthdayMelody) {
+                playMusicBoxNote(freq, now + offset, dur);
+                offset += dur + 0.04;
+            }
+
+            // Schedule next loop after a gentle pause
+            melodyTimer = setTimeout(() => {
+                if (isMusicPlaying) scheduleMelodyLoop();
+            }, (offset + 0.8) * 1000);
+        }
+
+        function startMusic() {
+            if (isMusicPlaying) return;
+            isMusicPlaying = true;
+            updateMusicButtonUI();
+            scheduleMelodyLoop();
+        }
+
+        function stopMusic() {
+            isMusicPlaying = false;
+            if (melodyTimer) {
+                clearTimeout(melodyTimer);
+                melodyTimer = null;
+            }
+            updateMusicButtonUI();
+        }
+
+        function updateMusicButtonUI() {
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-label');
+            if (isMusicPlaying) {
+                icon.textContent = '🎵';
+                label.textContent = 'Mute';
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'Play Music';
+            }
+        }
+
+        document.getElementById('music-toggle').addEventListener('click', () => {
+            if (isMusicPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        });
+
+        /* ---------------------------------------------------------
+           3. BACKGROUND ANIMATIONS (BALLOONS, HEARTS, SPARKLES, KISSES)
+           --------------------------------------------------------- */
+        function createBalloons() {
+            const layer = document.getElementById('balloons-layer');
+            const colors = [
+                'linear-gradient(145deg, #ffc2d1, #ff8fab)', // pastel pink
+                'linear-gradient(145deg, #ff758f, #c9184a)', // romantic red
+                'linear-gradient(145deg, #ffe5a3, #d4af37)', // soft gold
+                'linear-gradient(145deg, #ffffff, #ffeef2)'  // pearl white
+            ];
+            for (let i = 0; i < 14; i++) {
+                const b = document.createElement('div');
+                b.className = 'balloon';
+                const left = Math.random() * 94;
+                const duration = 12 + Math.random() * 10;
+                const delay = Math.random() * 12;
+                const scale = 0.72 + Math.random() * 0.45;
+                b.style.left = `${left}%`;
+                b.style.background = colors[i % colors.length];
+                b.style.animationDuration = `${duration}s`;
+                b.style.animationDelay = `-${delay}s`;
+                b.style.transform = `scale(${scale})`;
+                layer.appendChild(b);
+            }
+        }
+
+        function createFloatingHearts() {
+            const layer = document.getElementById('hearts-layer');
+            const emojis = ['💖', '💗', '💕', '❤️', '💞', '💓', '🌸'];
+            for (let i = 0; i < 22; i++) {
+                const h = document.createElement('div');
+                h.className = 'floating-heart';
+                h.textContent = emojis[i % emojis.length];
+                h.style.left = `${Math.random() * 96}%`;
+                h.style.fontSize = `${14 + Math.random() * 20}px`;
+                h.style.animationDuration = `${9 + Math.random() * 9}s`;
+                h.style.animationDelay = `-${Math.random() * 12}s`;
+                layer.appendChild(h);
+            }
+        }
+
+        function createSparkles() {
+            const layer = document.getElementById('sparkles-layer');
+            for (let i = 0; i < 24; i++) {
+                const s = document.createElement('div');
+                s.className = 'sparkle';
+                s.style.left = `${Math.random() * 98}%`;
+                s.style.top = `${Math.random() * 98}%`;
+                s.style.animationDuration = `${2.2 + Math.random() * 3}s`;
+                s.style.animationDelay = `${Math.random() * 4}s`;
+                layer.appendChild(s);
+            }
+        }
+
+        function createKissStream() {
+            const stream = document.getElementById('kiss-stream');
+            const kissIcons = ['💋', '💖', '💕', '💋', '💗'];
+            for (let i = 0; i < 5; i++) {
+                const k = document.createElement('span');
+                k.className = 'flying-kiss';
+                k.textContent = kissIcons[i];
+                k.style.fontSize = i % 2 === 0 ? '26px' : '20px';
+                k.style.animationDelay = `${i * 0.65}s`;
+                stream.appendChild(k);
+            }
+        }
+
+        /* ---------------------------------------------------------
+           4. PAGE NAVIGATION & INTERACTION LOGIC
+           --------------------------------------------------------- */
+        const page1 = document.getElementById('page-1');
+        const page2 = document.getElementById('page-2');
+        const page3 = document.getElementById('page-3');
+
+        const tapHereBtn = document.getElementById('tap-here-btn');
+        const tapHereText = document.getElementById('tap-here-text');
+        const tapHint = document.getElementById('tap-hint');
+        const specialReveal = document.getElementById('special-reveal');
+
+        let isSpecialRevealed = false;
+
+        function goToPage(pageNum) {
+            [page1, page2, page3].forEach(p => p.classList.remove('active'));
+            document.body.classList.remove('on-page-3');
+
+            const balloonsLayer = document.getElementById('balloons-layer');
+            const sparklesLayer = document.getElementById('sparkles-layer');
+
+            if (pageNum === 1) {
+                page1.classList.add('active');
+                balloonsLayer.style.opacity = '1';
+                sparklesLayer.style.opacity = '0.3';
+            } else if (pageNum === 2) {
+                page2.classList.add('active');
+                balloonsLayer.style.opacity = '0.18';
+                sparklesLayer.style.opacity = '0.5';
+                page2.scrollTop = 0;
+            } else if (pageNum === 3) {
+                page3.classList.add('active');
+                document.body.classList.add('on-page-3');
+                balloonsLayer.style.opacity = '0.1';
+                sparklesLayer.style.opacity = '1';
+                page3.scrollTop = 0;
+            }
+        }
+
+        // First tap reveals glowing text; second tap goes to Page 2 & starts music
+        tapHereBtn.addEventListener('click', () => {
+            if (!isSpecialRevealed) {
+                isSpecialRevealed = true;
+                specialReveal.classList.add('revealed');
+                tapHereText.textContent = 'Continue';
+                tapHint.textContent = 'Tap again to see your birthday wish 💕';
+            } else {
+                startMusic();
+                goToPage(2);
+            }
+        });
+
+        // Page 2 -> Page 3
+        document.getElementById('to-page-3-btn').addEventListener('click', () => {
+            goToPage(3);
+        });
+
+        // Page 3 -> Replay Page 1
+        document.getElementById('replay-btn').addEventListener('click', () => {
+            isSpecialRevealed = false;
+            specialReveal.classList.remove('revealed');
+            tapHereText.textContent = 'Tap Here';
+            tapHint.textContent = 'A special birthday surprise awaits you';
+            goToPage(1);
+        });
+
+        // Page 3 Photo Gallery Toggle Dots
+        const photoPage3 = document.getElementById('photo-page-3');
+        const galleryDots = document.querySelectorAll('.gallery-dot');
+
+        galleryDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const newSrc = dot.dataset.photo;
+                if (photoPage3.getAttribute('src') === newSrc) return;
+
+                galleryDots.forEach(d => d.classList.remove('active'));
+                dot.classList.add('active');
+
+                photoPage3.style.opacity = '0';
+                setTimeout(() => {
+                    delete photoPage3.dataset.fallbackApplied;
+                    photoPage3.src = newSrc;
+                    photoPage3.style.opacity = '1';
+                }, 260);
+            });
+        });
+
+        // Initialize all romantic animations on load
+        window.addEventListener('DOMContentLoaded', () => {
+            createBalloons();
+            createFloatingHearts();
+            createSparkles();
+            createKissStream();
+            document.getElementById('sparkles-layer').style.opacity = '0.3';
+        });
+    </script>
+</body>
+</html>
